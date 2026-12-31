@@ -1,4 +1,4 @@
-public class Paper {
+public class Paper extends Move{
     @Override
     public String getName() { return "Paper";}
 

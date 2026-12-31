@@ -1,4 +1,4 @@
-public class Scissors {
+public class Scissors extends Move{
 
     @Override
     public String getName() { return "Scissors", }

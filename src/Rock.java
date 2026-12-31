@@ -1,4 +1,4 @@
-public class Rock {
+public class Rock extends Move{
     @Override
     public String getName() { return "Rock"; }
 

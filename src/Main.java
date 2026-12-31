@@ -1,3 +1,4 @@
+import java.awt.print.Paper;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -49,6 +50,35 @@ public class Main{
             screen.showRound(match, playerMove, computerMove, result);
         }
     }
+      if (exitRequested) {
+          System.out.println("You left the match early");
+          if (match.getRoundNumber() > 0) {
+              screen.showSummary(match, "Match Ended Early");
+          }
+      } else if (match.playerWonMatch()) {
+          screen.showSummary(match, "You Win");
+      } else {
+          screen.showSummary(match, "Computer wins")
+      }
 
+        System.out.println("Thanks for playing");
+      scanner.close();
+    }
+
+    //random choice by the computer
+    private static Move pickComputerMove(Random random) {
+        int number = random.nextInt(5);
+        switch (number){
+            case 0:
+                return new Rock();
+            case 1:
+                return new Paper();
+            case 2:
+                return new Scissors();
+            case 3:
+                return new Fire();
+            default:
+                return new Water();
+        }
     }
 }
